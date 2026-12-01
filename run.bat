@@ -1,0 +1,2 @@
+C:\Users\games\Desktop\STUDIA\Semestr_3\Informatyka\Projekt_3-kopia\mingw64\bin\g++ -c main.cpp stone.cpp paletka.cpp pilka.cpp game.cpp -I"C:\Users\games\Desktop\STUDIA\Semestr_3\Informatyka\Projekt_3-kopia\SFML-3.1.0\include"
+C:\Users\games\Desktop\STUDIA\Semestr_3\Informatyka\Projekt_3-kopia\mingw64\bin\g++ main.o stone.o paletka.o pilka.o game.o -o sfml-app -L"C:\Users\games\Desktop\STUDIA\Semestr_3\Informatyka\Projekt_3-kopia\SFML-3.1.0\lib" -lsfml-graphics -lsfml-window -lsfml-system

@@ -1,0 +1,10 @@
+# Pliki skompilowane i wykonywalne
+*.o
+*.exe
+*.dll
+
+# Foldery środowiskowe i biblioteki
+mingw64/
+SFML-3.1.0/
+.vscode/
+output/
