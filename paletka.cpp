@@ -1,14 +1,10 @@
 #include "paletka.h"
 
 Paletka::Paletka(int sx, int sy, int svx, int sszer, int swys){
-    if(sszer >= -640 && sszer <= 640){szerokosc = sszer;}
-    else{szerokosc = 10;}
-    if(sx>=(0 + szerokosc/2) && sx<=(640 - szerokosc/2)){x = sx;}
-    else{x = 100;}
-    if(sy>=0 && sy<=480){y = sy;}
-    else{y = 100;}
-    if(svx >= -640 && svx <= 640){predkosc = svx;}
-    else{predkosc = 10;}
+    x = sx;
+    y = sy;
+    predkosc = svx;
+    szerokosc = sszer;
     wysokosc = swys;
     shape.setSize({szerokosc, wysokosc});
     shape.setOrigin({szerokosc/2, wysokosc/2});
