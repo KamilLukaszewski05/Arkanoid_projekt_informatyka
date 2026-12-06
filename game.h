@@ -4,6 +4,7 @@
 #include "paletka.h"
 #include "pilka.h"
 #include "stone.h"
+#include "gamestate.h"
 
 class Game {
 private:
@@ -22,6 +23,7 @@ public:
     void render(sf::RenderTarget& target);
     // void run();
     void reset();
+    Gamestate createSnapshot() const;
     bool getisGameOver() const {return m_isGameOver;};
     Paletka getPaletka() {return m_paletka;};
     Pilka getPilka() {return m_pilka;};

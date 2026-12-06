@@ -77,6 +77,12 @@ void Game::render(sf::RenderTarget& target) {
     // m_window.display();
 }
 
+Gamestate Game::createSnapshot() const{
+    Gamestate stan;
+    stan.capture(m_paletka, m_pilka, m_bloki);
+    return stan;
+}
+
 // void Game::run() {
 //     while (m_window.isOpen()) {
 //         processEvents();

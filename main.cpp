@@ -1,16 +1,16 @@
 #include "game.h"
-#include "gamestate.h"
+#include "Gamestate.h"
 #include "menu.h"
 #include <iostream>
 
-enum class GameState {Menu, Playing, Scores, Exiting};
+enum class AppState {Menu, Playing, Scores, Exiting};
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Arkanoid");
     window.setFramerateLimit(60);
     Menu menu(window.getSize().x, window.getSize().y);
     Game game; // Załaduje bloki, paletkę itp.
-    GameState currentState = GameState::Menu;
+    AppState currentState = AppState::Menu;
     sf::Clock deltaClock;
     while (window.isOpen()){
         sf::Time dt = deltaClock.restart();
@@ -23,7 +23,7 @@ int main() {
 			{//obsluga menu z poziomu klawiszy (strzalki)
 				
 				switch (currentState) {
-                    case GameState::Menu:
+                    case AppState::Menu:
                         //uruchamianie procedur na skutek wyboru menu (wybor poziomu menu to ENTER))
                         if (keyPressed->scancode == sf::Keyboard::Scancode::Up){
                             menu.przesunG();
@@ -36,36 +36,40 @@ int main() {
                         {   
                             game.reset();
                             std::cout << "Uruchamiam gre..." << std::endl;
-                            currentState = GameState::Playing;
+                            currentState = AppState::Playing;
                         }
                             
                         if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1)
                         {
                             std::cout << "Najlepsze wyniki..." << std::endl;
-                            currentState = GameState::Scores;
+                            currentState = AppState::Scores;
                         }
                             
                         if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
                         {
                             std::cout << "Koniec gry..." << std::endl;
-                            currentState = GameState::Exiting;
+                            currentState = AppState::Exiting;
                         }
                         break;
-                    case GameState::Playing:
+                    case AppState::Playing:
                         if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
                             {
                                 std::cout << "Powrot do menu..." << std::endl;
-                                currentState = GameState::Menu;
+                                currentState = AppState::Menu;
                             }
+                        if (keyPressed->scancode == sf::Keyboard::Scancode::P){
+                            Gamestate zapis = game.createSnapshot();
+                            std::cout << zapis.getBlocks().size();
+                        }
                         break;
-                    case GameState::Scores:
+                    case AppState::Scores:
                            if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
                             {
                                 std::cout << "Powrót do menu..." << std::endl;
-                                currentState = GameState::Menu;
+                                currentState = AppState::Menu;
                             }
                         break;
-                    case GameState::Exiting:
+                    case AppState::Exiting:
                             break;
                     
 
@@ -73,22 +77,22 @@ int main() {
 				}	
 			}
             switch (currentState){
-                case GameState::Menu:
+                case AppState::Menu:
                     break;
-                case GameState::Playing:
+                case AppState::Playing:
                     game.update(dt);
-                    if (game.getisGameOver() == true) { currentState = GameState::Menu; }
+                    if (game.getisGameOver() == true) { currentState = AppState::Menu; }
                     break;
-                case GameState::Scores:
+                case AppState::Scores:
                     break;
-                case GameState::Exiting:
+                case AppState::Exiting:
                     window.close();
                     break;    
             }
             window.clear();
-            if (currentState == GameState::Menu)
+            if (currentState == AppState::Menu)
                 menu.draw(window);
-            else if (currentState == GameState::Playing)
+            else if (currentState == AppState::Playing)
                 game.render(window);
             window.display();			
 		}
