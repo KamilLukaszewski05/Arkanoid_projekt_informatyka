@@ -83,6 +83,15 @@ Gamestate Game::createSnapshot() const{
     return stan;
 }
 
+void Game::applyState(const Gamestate& state){
+    const int ILOSC_KOLUMN = 6;
+    const int ILOSC_WIERSZY = 7;
+    const float ROZMIAR_BLOKU_Y = 25.f;
+    const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
+    state.apply(m_paletka,m_pilka,m_bloki,{ROZMIAR_BLOKU_X,ROZMIAR_BLOKU_Y});
+    m_isGameOver = false;
+}
+
 // void Game::run() {
 //     while (m_window.isOpen()) {
 //         processEvents();

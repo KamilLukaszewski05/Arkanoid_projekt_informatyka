@@ -25,17 +25,7 @@ class Gamestate {
         sf::Vector2f getBallPosition() const {return ballPosition;};
         sf::Vector2f getBallVelocity() const {return ballVelocity;};
         std::vector<BlockData> getBlocks() const {return blocks;};
-        bool saveToFile(const std::string& filename) const{
-            std::ofstream file(filename);
-            if (!file.is_open()) {return false;};
-            file << "PADDLE " << paddlePosition.x << " " << paddlePosition.y << "\n";
-            file << "BALL " << ballPosition.x << " " << ballPosition.y << " " 
-                 << ballVelocity.x << " " << ballVelocity.y << "\n";
-            file << "BLOCKS_COUNT " << blocks.size() << "\n";
-            for (size_t i = 0; i < blocks.size(); i++){
-                file << "Blok " << i << " " << blocks[i].x << " " << blocks[i].y << " " << blocks[i].hp << "\n";
-            }
-            file.close();
-            return true;
-        }
+        bool saveToFile(const std::string& filename) const;
+        bool loadFromFile(const std::string& filename);
+        void apply(Paletka& pal, Pilka& p, std::vector<Stone>& stones, sf::Vector2f blockSize) const;
 };

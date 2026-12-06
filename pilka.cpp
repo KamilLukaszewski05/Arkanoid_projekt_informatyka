@@ -100,3 +100,11 @@ bool Pilka::collideStone(Stone& s){
 void Pilka::draw(sf::RenderTarget& target){
     target.draw(shape);
 }
+
+void Pilka::reset(sf::Vector2f pos, sf::Vector2f vel){
+    x = pos.x;
+    y = pos.y;
+    vx = vel.x;
+    vy = vel.y;
+    shape.setPosition({x,y});
+}

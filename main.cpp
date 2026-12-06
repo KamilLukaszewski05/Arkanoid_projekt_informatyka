@@ -38,14 +38,25 @@ int main() {
                             std::cout << "Uruchamiam gre..." << std::endl;
                             currentState = AppState::Playing;
                         }
-                            
                         if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1)
+                        {
+                            Gamestate stan;
+                            if(stan.loadFromFile("zapis.txt")){
+                                game.applyState(stan);
+                                std::cout << "Gra wczytana...\n";
+                                currentState = AppState::Playing;
+                            }
+                            else{
+                                std::cout << "Blad wczytywania...";
+                            }
+                        }  
+                        if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
                         {
                             std::cout << "Najlepsze wyniki..." << std::endl;
                             currentState = AppState::Scores;
                         }
                             
-                        if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
+                        if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 3)
                         {
                             std::cout << "Koniec gry..." << std::endl;
                             currentState = AppState::Exiting;
@@ -71,7 +82,7 @@ int main() {
                     case AppState::Scores:
                            if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
                             {
-                                std::cout << "Powrót do menu..." << std::endl;
+                                std::cout << "Powrot do menu..." << std::endl;
                                 currentState = AppState::Menu;
                             }
                         break;

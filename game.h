@@ -24,6 +24,7 @@ public:
     // void run();
     void reset();
     Gamestate createSnapshot() const;
+    void applyState(const Gamestate& state);
     bool getisGameOver() const {return m_isGameOver;};
     Paletka getPaletka() {return m_paletka;};
     Pilka getPilka() {return m_pilka;};
