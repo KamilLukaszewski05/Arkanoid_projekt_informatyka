@@ -57,9 +57,15 @@ int main() {
                                 std::cout << "Powrot do menu..." << std::endl;
                                 currentState = AppState::Menu;
                             }
-                        if (keyPressed->scancode == sf::Keyboard::Scancode::P){
+                        if (keyPressed->scancode == sf::Keyboard::Scancode::F5){
                             Gamestate zapis = game.createSnapshot();
-                            std::cout << zapis.getBlocks().size();
+                            bool czyZapisano = zapis.saveToFile("zapis.txt");
+                            if (czyZapisano){
+                                std::cout << "Gra zapisana!\n";
+                            }
+                            else{
+                                std::cout << "Blad zapisu gry!\n";
+                            }
                         }
                         break;
                     case AppState::Scores:

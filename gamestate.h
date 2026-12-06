@@ -5,6 +5,7 @@
 #include "pilka.h"
 #include "stone.h"
 #include <fstream>
+#include <string>
 
 struct BlockData {
     float x, y;
@@ -19,32 +20,22 @@ class Gamestate {
         std::vector<BlockData> blocks; 
     public:
         Gamestate() = default;
-        void capture(const Paletka& pal, const Pilka& p, const std::vector<Stone>& stones){
-            paddlePosition = {pal.getX(),pal.getY()};
-            ballPosition = {p.getX(),p.getY()};
-            ballVelocity = {p.getVx(),p.getVy()};
-            blocks.clear();
-            for (size_t i = 0; i < stones.size(); i++){
-                if (!stones[i].isDestroyed()){
-                    BlockData dane;
-                    dane.x = stones[i].getPosition().x;
-                    dane.y = stones[i].getPosition().y;
-                    dane.hp = stones[i].getHP();
-                    blocks.push_back(dane);
-                }
-            }
-        };
+        void capture(const Paletka& pal, const Pilka& p, const std::vector<Stone>& stones);
         sf::Vector2f getPaddlePosition() const {return paddlePosition;}; 
         sf::Vector2f getBallPosition() const {return ballPosition;};
         sf::Vector2f getBallVelocity() const {return ballVelocity;};
         std::vector<BlockData> getBlocks() const {return blocks;};
-        // bool saveToFile(const std::string& filename){
-        //     std::ofstream file(filename);
-        //     if (!file.is_open()) return false;
-        //     file << paddlePosition.x << " " << paddlePosition.y << "\n";
-        //     file << ballPosition.x << " " << ballPosition.y << " " 
-        //          << ballVelocity.x << " " << ballVelocity.y << "\n";
-        //     file.close();
-        //     return true;
-        // }
+        bool saveToFile(const std::string& filename) const{
+            std::ofstream file(filename);
+            if (!file.is_open()) {return false;};
+            file << "PADDLE " << paddlePosition.x << " " << paddlePosition.y << "\n";
+            file << "BALL " << ballPosition.x << " " << ballPosition.y << " " 
+                 << ballVelocity.x << " " << ballVelocity.y << "\n";
+            file << "BLOCKS_COUNT " << blocks.size() << "\n";
+            for (size_t i = 0; i < blocks.size(); i++){
+                file << "Blok " << i << " " << blocks[i].x << " " << blocks[i].y << " " << blocks[i].hp << "\n";
+            }
+            file.close();
+            return true;
+        }
 };
