@@ -12,6 +12,7 @@ int main() {
     Game game; // Załaduje bloki, paletkę itp.
     AppState currentState = AppState::Menu;
     sf::Clock deltaClock;
+    float endTimer = 0.0;
     while (window.isOpen()){
         sf::Time dt = deltaClock.restart();
         while (const std::optional event = window.pollEvent())
@@ -98,7 +99,13 @@ int main() {
                     break;
                 case AppState::Playing:
                     game.update(dt);
-                    if (game.getisGameOver() == true) { currentState = AppState::Menu; }
+                    if (game.getisGameOver() || game.isWin()) {
+                        endTimer += dt.asSeconds();
+                        if (endTimer >= 2.0){
+                            endTimer = 0.0;
+                            currentState = AppState::Menu;
+                        }
+                    }
                     break;
                 case AppState::Scores:
                     break;
