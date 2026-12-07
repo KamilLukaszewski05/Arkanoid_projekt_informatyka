@@ -15,6 +15,7 @@ class Paletka {
         void moveRight();
         void clampToBounds(float width);
         void draw(sf::RenderTarget& target);
+        void setPosition(sf::Vector2f pos);
         float getX() const {return x;};
         float getY() const {return y;};
         float getSzerokosc() const {return szerokosc;};

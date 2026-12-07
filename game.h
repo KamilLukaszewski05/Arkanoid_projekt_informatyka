@@ -4,6 +4,7 @@
 #include "paletka.h"
 #include "pilka.h"
 #include "stone.h"
+#include "gamestate.h"
 
 class Game {
 private:
@@ -15,6 +16,7 @@ private:
     Paletka m_paletka;
     Pilka m_pilka;
     std::vector<Stone> m_bloki;
+    sf::Font font;
 
 public:
     Game();
@@ -22,7 +24,13 @@ public:
     void render(sf::RenderTarget& target);
     // void run();
     void reset();
+    Gamestate createSnapshot() const;
+    void applyState(const Gamestate& state);
+    bool isWin() const;
     bool getisGameOver() const {return m_isGameOver;};
+    void komunikatWygrana(sf::RenderTarget& target);
+    void komunikatPrzegrana(sf::RenderTarget& target);
     Paletka getPaletka() {return m_paletka;};
     Pilka getPilka() {return m_pilka;};
+    std::vector<Stone> getBloki() {return m_bloki;};
 };

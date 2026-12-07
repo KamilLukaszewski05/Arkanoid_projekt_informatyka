@@ -18,6 +18,7 @@ class Pilka{
         bool collidePaddle(const Paletka& p);
         bool collideStone(Stone& s);
         void draw(sf::RenderTarget& target);
+        void reset(sf::Vector2f pos, sf::Vector2f vel);
         float getX() const {return x;};
         float getY() const {return y;};
         float getVx() const {return vx;};

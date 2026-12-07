@@ -13,8 +13,13 @@ Game::Game()
     :m_paletka(320.f, 440.f, 8.f, 100.f, 20.f),
     m_pilka(320.f, 200.f, 4.f, 3.f, 8.f)
     {
+        if (!font.openFromFile("arial.ttf")){
+            std::cerr << "Blad ladowania czcionki arial.ttf\n";
+        }
         reset();
     }
+    
+    
 
 void Game::reset(){
     {
@@ -64,17 +69,70 @@ void Game::update(sf::Time dt) {
         std::cout << "MISS! KONIEC GRY\n";
         m_isGameOver = true;
     }
-    
 }
 
 void Game::render(sf::RenderTarget& target) {
     // m_window.clear(sf::Color(20, 20, 30));
+    if (m_isGameOver){
+        komunikatPrzegrana(target);
+        return;
+    }
+    if (isWin()){
+        komunikatWygrana(target);
+        return;
+    }
     m_paletka.draw(target);
     m_pilka.draw(target);
     for (const auto& blok : m_bloki) {
         blok.draw(target);
     }
     // m_window.display();
+}
+
+Gamestate Game::createSnapshot() const{
+    Gamestate stan;
+    stan.capture(m_paletka, m_pilka, m_bloki);
+    return stan;
+}
+
+void Game::applyState(const Gamestate& state){
+    const int ILOSC_KOLUMN = 6;
+    const int ILOSC_WIERSZY = 7;
+    const float ROZMIAR_BLOKU_Y = 25.f;
+    const float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
+    state.apply(m_paletka,m_pilka,m_bloki,{ROZMIAR_BLOKU_X,ROZMIAR_BLOKU_Y});
+    m_isGameOver = false;
+}
+
+void Game::komunikatWygrana(sf::RenderTarget& target){
+    
+    sf::Text t(font);
+    t.setFont(font);	
+	t.setFillColor(sf::Color::Green);
+	t.setString("Wygrales");
+	t.setPosition(sf::Vector2f({WIDTH/2, HEIGHT/2}));
+    target.draw(t);
+}
+
+void Game::komunikatPrzegrana(sf::RenderTarget& target){
+    m_bloki.clear();
+    m_paletka.setPosition({-1000,-1000});
+    m_pilka.reset({-1000,-1000},{0,0});
+    sf::Text t(font);
+    t.setFont(font);	
+	t.setFillColor(sf::Color::Red);
+	t.setString("Przegrales");
+	t.setPosition(sf::Vector2f({WIDTH/2, HEIGHT/2}));
+    target.draw(t);
+}
+
+bool Game::isWin() const {
+    for (size_t i = 0; i < m_bloki.size(); i++){
+        if (!m_bloki[i].isDestroyed()){
+            return false;
+        }
+    }
+    return true;
 }
 
 // void Game::run() {
