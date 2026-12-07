@@ -11,6 +11,7 @@ private:
     const float WIDTH = 800.f;
     const float HEIGHT = 600.f;
     bool m_isGameOver = false;
+    int m_score = 0;
     // sf::RenderWindow m_window;
     // sf::Clock m_deltaClock;
     Paletka m_paletka;
@@ -30,6 +31,7 @@ public:
     bool getisGameOver() const {return m_isGameOver;};
     void komunikatWygrana(sf::RenderTarget& target);
     void komunikatPrzegrana(sf::RenderTarget& target);
+    int getScore() {return m_score;};
     Paletka getPaletka() {return m_paletka;};
     Pilka getPilka() {return m_pilka;};
     std::vector<Stone> getBloki() {return m_bloki;};

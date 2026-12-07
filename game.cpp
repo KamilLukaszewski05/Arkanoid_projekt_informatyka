@@ -24,6 +24,7 @@ Game::Game()
 void Game::reset(){
     {
         m_isGameOver = false;
+        m_score = 0;
         m_paletka = Paletka(320.f, 440.f, 8.f, 100.f, 20.f);
         m_pilka = Pilka(320.f, 200.f, 4.f, 3.f, 8.f);
         m_bloki.clear();
@@ -62,6 +63,7 @@ void Game::update(sf::Time dt) {
     }
     for (auto& blok : m_bloki) {
         if (m_pilka.collideStone(blok)) {
+            m_score += 1;
             break;
         }
     }

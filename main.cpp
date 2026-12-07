@@ -2,8 +2,18 @@
 #include "Gamestate.h"
 #include "menu.h"
 #include <iostream>
+#include <fstream>
 
 enum class AppState {Menu, Playing, Scores, Exiting};
+
+void saveScore(int score){
+    std::ofstream file("wyniki.txt", std::ios::app);
+    if (file.is_open()){
+        file << score << "\n";
+        file.close();
+    }
+}
+
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Arkanoid");
@@ -13,6 +23,11 @@ int main() {
     AppState currentState = AppState::Menu;
     sf::Clock deltaClock;
     float endTimer = 0.0;
+    std::vector<int> scoresList;
+    sf::Font scoresFont;
+    if (!scoresFont.openFromFile("arial.ttf")) {
+        std::cerr << "Blad ladowania czcionki arial.ttf\n";
+    }
     while (window.isOpen()){
         sf::Time dt = deltaClock.restart();
         while (const std::optional event = window.pollEvent())
@@ -54,6 +69,13 @@ int main() {
                         if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
                         {
                             std::cout << "Najlepsze wyniki..." << std::endl;
+                            scoresList.clear();
+                            std::ifstream file("wyniki.txt");
+                            int score;
+                            while (file >> score){
+                                scoresList.push_back(score);
+                            }
+                            file.close();
                             currentState = AppState::Scores;
                         }
                             
@@ -81,11 +103,12 @@ int main() {
                         }
                         break;
                     case AppState::Scores:
-                           if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
-                            {
-                                std::cout << "Powrot do menu..." << std::endl;
-                                currentState = AppState::Menu;
-                            }
+                        
+                        if (keyPressed->scancode == sf::Keyboard::Scancode::Escape)
+                        {
+                            std::cout << "Powrot do menu..." << std::endl;
+                            currentState = AppState::Menu;
+                        }
                         break;
                     case AppState::Exiting:
                             break;
@@ -102,13 +125,15 @@ int main() {
                     if (game.getisGameOver() || game.isWin()) {
                         endTimer += dt.asSeconds();
                         if (endTimer >= 2.0){
+                            saveScore(game.getScore());
                             endTimer = 0.0;
                             currentState = AppState::Menu;
                         }
                     }
                     break;
-                case AppState::Scores:
+                case AppState::Scores:{
                     break;
+                }
                 case AppState::Exiting:
                     window.close();
                     break;    
@@ -118,6 +143,25 @@ int main() {
                 menu.draw(window);
             else if (currentState == AppState::Playing)
                 game.render(window);
+            else if (currentState == AppState::Scores){
+                sf::Text title(scoresFont, "OSTATNIE WYNIKI", 32);
+                title.setFillColor(sf::Color::Yellow);
+                title.setPosition({150.f, 50.f});
+                window.draw(title);
+
+                int startIndeks = std::max(0, static_cast<int>(scoresList.size()) - 10); //max, bo jakby było mniej niż 10 gier, to zaczynamy
+                //od 0, a static_cast robi z size_t int
+                int wiersz = 0;
+                for (int i = startIndeks; i < static_cast<int>(scoresList.size()); i++){
+                    sf::Text line(scoresFont, std::to_string(i + 1) + ". " + std::to_string(scoresList[i]) + " pkt", 28);
+                    //to_string robi z int string
+                    line.setFillColor(sf::Color::White);
+                    line.setPosition({250.f, 530.f - wiersz * 40.f});
+                    window.draw(line);
+                    wiersz++;
+                }
+            }
+
             window.display();			
 		}
         return 0;
