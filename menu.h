@@ -2,18 +2,15 @@
 #include <iostream>
 #include <vector>
 
-#define MAX_LICZBA_POZIOMOW 4
+#define MAX_LICZBA_POZIOMOW 4 //liczba elementów w menu
 
 
 class Menu
 {
-
 private:
 	sf::Font font;
 	std::vector <sf::Text>menu;//tablica elementow Text
 	int selectedItem = 0;
-
-
 public:
 	Menu(float width, float height);
 	~Menu() {};

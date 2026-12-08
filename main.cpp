@@ -4,9 +4,9 @@
 #include <iostream>
 #include <fstream>
 
-enum class AppState {Menu, Playing, Scores, Exiting};
+enum class AppState {Menu, Playing, Scores, Exiting}; //tryby aplikacji
 
-void saveScore(int score){
+void saveScore(int score){ //funkcja zapisywania wyniku
     std::ofstream file("wyniki.txt", std::ios::app);
     if (file.is_open()){
         file << score << "\n";
@@ -16,6 +16,7 @@ void saveScore(int score){
 
 
 int main() {
+    //deklaracja okna, limitu klatek, obiektów klas Menu, Game, Appstate, timera, listy wyników oraz czcionki
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Arkanoid");
     window.setFramerateLimit(60);
     Menu menu(window.getSize().x, window.getSize().y);
@@ -25,12 +26,12 @@ int main() {
     float endTimer = 0.0;
     std::vector<int> scoresList;
     sf::Font scoresFont;
-    if (!scoresFont.openFromFile("arial.ttf")) {
+    if (!scoresFont.openFromFile("arial.ttf")) { //zabezpieczenie w przypadku błędu pliku arial.ttf
         std::cerr << "Blad ladowania czcionki arial.ttf\n";
     }
     while (window.isOpen()){
         sf::Time dt = deltaClock.restart();
-        while (const std::optional event = window.pollEvent())
+        while (const std::optional event = window.pollEvent()) //sprawdzanie zdarzeń
 		{
 			if (event->is<sf::Event::Closed>())
 				window.close();
@@ -117,7 +118,7 @@ int main() {
                     }		
 				}	
 			}
-            switch (currentState){
+            switch (currentState){ //zdarzenia nie będące wciśnięciem przycisku: koniec gry
                 case AppState::Menu:
                     break;
                 case AppState::Playing:
@@ -139,6 +140,7 @@ int main() {
                     break;    
             }
             window.clear();
+            //renderowanie obiektów w oknach aplikacji
             if (currentState == AppState::Menu)
                 menu.draw(window);
             else if (currentState == AppState::Playing)
@@ -162,7 +164,7 @@ int main() {
                 }
             }
 
-            window.display();			
+            window.display(); //wyświetlenie			
 		}
         return 0;
     }

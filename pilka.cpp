@@ -2,7 +2,7 @@
 #include <cmath>
 
 
-Pilka::Pilka(int sx, int sy, int svx, int svy, int sradius){
+Pilka::Pilka(int sx, int sy, int svx, int svy, int sradius){ //konstruktor
     x = sx; 
     y = sy;
     vx = svx;
@@ -14,12 +14,14 @@ Pilka::Pilka(int sx, int sy, int svx, int svy, int sradius){
     shape.setFillColor(sf::Color::White);
 }
 
-void Pilka::move(){
+//metoda realizująca ruch
+void Pilka::move(){ 
     x+=vx;
     y+=vy;
     shape.setPosition({x, y});
 }
 
+//odbicia i kolizje
 void Pilka::bounceX(){vx = -vx;}
 
 void Pilka::bounceY(){vy = -vy;}
@@ -97,11 +99,11 @@ bool Pilka::collideStone(Stone& s){
     return false;
 }
 
-void Pilka::draw(sf::RenderTarget& target){
+void Pilka::draw(sf::RenderTarget& target){ //wyświetlanie
     target.draw(shape);
 }
 
-void Pilka::reset(sf::Vector2f pos, sf::Vector2f vel){
+void Pilka::reset(sf::Vector2f pos, sf::Vector2f vel){ // wgrywanie pozycji i prędkości piłki
     x = pos.x;
     y = pos.y;
     vx = vel.x;

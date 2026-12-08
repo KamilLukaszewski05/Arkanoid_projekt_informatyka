@@ -1,6 +1,6 @@
 #include "gamestate.h"
 
-void Gamestate::capture(const Paletka& pal, const Pilka& p, const std::vector<Stone>& stones){
+void Gamestate::capture(const Paletka& pal, const Pilka& p, const std::vector<Stone>& stones){ //metoda pobierająca stan piłki, paletki i bloków
     paddlePosition = {pal.getX(),pal.getY()};
     ballPosition = {p.getX(),p.getY()};
     ballVelocity = {p.getVx(),p.getVy()};
@@ -16,7 +16,7 @@ void Gamestate::capture(const Paletka& pal, const Pilka& p, const std::vector<St
     }
 }
 
-bool Gamestate::saveToFile(const std::string& filename) const{
+bool Gamestate::saveToFile(const std::string& filename) const{ //zapisywanie do pliku stanu gry
     std::ofstream file(filename);
     if (!file.is_open()) {return false;};
     file << "PADDLE " << paddlePosition.x << " " << paddlePosition.y << "\n";
@@ -30,12 +30,12 @@ bool Gamestate::saveToFile(const std::string& filename) const{
     return true;
 }
 
-bool Gamestate::loadFromFile(const std::string& filename){
+bool Gamestate::loadFromFile(const std::string& filename){ //wczytywanie stanu gry z pliku
     std::ifstream file(filename);
     if (!file.is_open()){
         return false;
     }
-    std::string label;
+    std::string label; //pochłaniacz tekstu, do wczytania gry potrzebne są dane, bez oznaczeń (np.PADDLE)
     file >> label >> paddlePosition.x >> paddlePosition.y;
     file >> label >> ballPosition.x >> ballPosition.y >> ballVelocity.x >> ballVelocity.y;
 
@@ -52,7 +52,7 @@ bool Gamestate::loadFromFile(const std::string& filename){
     return true;
 }
 
-void Gamestate::apply(Paletka& pal, Pilka& p, std::vector<Stone>& stones, sf::Vector2f blockSize) const{
+void Gamestate::apply(Paletka& pal, Pilka& p, std::vector<Stone>& stones, sf::Vector2f blockSize) const{ //wczytywanie zapisanego stanu do gry
     pal.setPosition(paddlePosition);
     p.reset(ballPosition,ballVelocity);
     stones.clear();
@@ -61,9 +61,3 @@ void Gamestate::apply(Paletka& pal, Pilka& p, std::vector<Stone>& stones, sf::Ve
     }
 }
            
-
-// if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::F)) {
-//         Gamestate gamestate(m_paletka,m_pilka);
-//         gamestate.capture(m_paletka,m_pilka);
-//         gamestate.saveToFile("zapis.txt");
-//         std::cout << "Gra zapisana\n";

@@ -21,11 +21,11 @@ class Gamestate {
     public:
         Gamestate() = default;
         void capture(const Paletka& pal, const Pilka& p, const std::vector<Stone>& stones);
+        bool saveToFile(const std::string& filename) const;
+        bool loadFromFile(const std::string& filename);
+        void apply(Paletka& pal, Pilka& p, std::vector<Stone>& stones, sf::Vector2f blockSize) const;
         sf::Vector2f getPaddlePosition() const {return paddlePosition;}; 
         sf::Vector2f getBallPosition() const {return ballPosition;};
         sf::Vector2f getBallVelocity() const {return ballVelocity;};
         std::vector<BlockData> getBlocks() const {return blocks;};
-        bool saveToFile(const std::string& filename) const;
-        bool loadFromFile(const std::string& filename);
-        void apply(Paletka& pal, Pilka& p, std::vector<Stone>& stones, sf::Vector2f blockSize) const;
 };
