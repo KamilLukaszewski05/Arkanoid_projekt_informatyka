@@ -2,14 +2,8 @@
 #include "gamestate.h"
 #include <iostream>
 
-// void Game::processEvents() {
-//     while (const std::optional event = m_window.pollEvent()) {
-//         
-//         }
-//     }
-// }
 
-Game::Game()
+Game::Game() //konstruktor
     :m_paletka(320.f, 440.f, 8.f, 100.f, 20.f),
     m_pilka(320.f, 200.f, 4.f, 3.f, 8.f)
     {
@@ -21,7 +15,7 @@ Game::Game()
     
     
 
-void Game::reset(){
+void Game::reset(){ //reset gry - wszystkie elementy rysują się od nowa, score = 0
     {
         m_isGameOver = false;
         m_score = 0;
@@ -46,7 +40,7 @@ void Game::reset(){
     }
 }
 
-void Game::update(sf::Time dt) {
+void Game::update(sf::Time dt) { //obsługa ruszania oraz kolizji
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
         m_paletka.moveLeft();
     }
@@ -73,8 +67,7 @@ void Game::update(sf::Time dt) {
     }
 }
 
-void Game::render(sf::RenderTarget& target) {
-    // m_window.clear(sf::Color(20, 20, 30));
+void Game::render(sf::RenderTarget& target) { //wyświetlanie piłki, paletki i bloków
     if (m_isGameOver){
         komunikatPrzegrana(target);
         return;
@@ -88,16 +81,15 @@ void Game::render(sf::RenderTarget& target) {
     for (const auto& blok : m_bloki) {
         blok.draw(target);
     }
-    // m_window.display();
 }
 
-Gamestate Game::createSnapshot() const{
+Gamestate Game::createSnapshot() const{ //zwrócenie stanu paletki, piłki i bloków w celu zapisu gry
     Gamestate stan;
     stan.capture(m_paletka, m_pilka, m_bloki);
     return stan;
 }
 
-void Game::applyState(const Gamestate& state){
+void Game::applyState(const Gamestate& state){ //metoda do wczytywania stanu gry (stan w main.cpp jest wczytywany z pliku)
     const int ILOSC_KOLUMN = 6;
     const int ILOSC_WIERSZY = 7;
     const float ROZMIAR_BLOKU_Y = 25.f;
@@ -106,7 +98,8 @@ void Game::applyState(const Gamestate& state){
     m_isGameOver = false;
 }
 
-void Game::komunikatWygrana(sf::RenderTarget& target){
+//komunikaty wygranej i przegranej
+void Game::komunikatWygrana(sf::RenderTarget& target){ 
     
     sf::Text t(font);
     t.setFont(font);	
@@ -118,8 +111,8 @@ void Game::komunikatWygrana(sf::RenderTarget& target){
 
 void Game::komunikatPrzegrana(sf::RenderTarget& target){
     m_bloki.clear();
-    m_paletka.setPosition({-1000,-1000});
-    m_pilka.reset({-1000,-1000},{0,0});
+    m_paletka.setPosition({-1000,-1000}); //piłka i paletka zabierane z ekranu
+    m_pilka.reset({-1000,-1000},{0,0}); 
     sf::Text t(font);
     t.setFont(font);	
 	t.setFillColor(sf::Color::Red);
@@ -128,7 +121,7 @@ void Game::komunikatPrzegrana(sf::RenderTarget& target){
     target.draw(t);
 }
 
-bool Game::isWin() const {
+bool Game::isWin() const { //metoda sprawdzająca, czy wszystkie bloki zostały zniszczone
     for (size_t i = 0; i < m_bloki.size(); i++){
         if (!m_bloki[i].isDestroyed()){
             return false;
@@ -136,13 +129,3 @@ bool Game::isWin() const {
     }
     return true;
 }
-
-// void Game::run() {
-//     while (m_window.isOpen()) {
-//         processEvents();
-//         update();
-//         render();
-//         std::cout << "x=" << m_pilka.getX() << " y=" << m_pilka.getY()
-//                   << " vx=" << m_pilka.getVx() << " vy=" << m_pilka.getVy() << std::endl;
-//     }
-// }

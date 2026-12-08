@@ -2,7 +2,7 @@
 
 
 
-void Stone::trafienie(){
+void Stone::trafienie(){ //wykonywana gdy bloczek jest trafiony przez piłkę
     if (m_jestZniszczony == true){
         return;
     }
@@ -15,19 +15,19 @@ void Stone::trafienie(){
     }
 }
 
-void Stone::aktualizujKolor(){
+void Stone::aktualizujKolor(){ //bloczki zmieniają kolor przy stracie hp
     if (m_punktyZycia >= 0 && m_punktyZycia <= 3){
         this->setFillColor(m_colorLUT[m_punktyZycia]);
-    } //można ustawić L zazmiast 3 jak mi się uda
+    }
 }
 
-void Stone::draw(sf::RenderTarget &target) const {
+void Stone::draw(sf::RenderTarget &target) const { //wyświetlanie
     if (m_jestZniszczony == false){
         target.draw(*this);
     }
 }
 
-Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L){
+Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L){ //konstruktor
     m_punktyZycia = L;
     m_jestZniszczony = false;
     this->setPosition(startPos);
@@ -36,7 +36,7 @@ Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L){
     aktualizujKolor();
 }
 
-const std::array<sf::Color, 4> Stone::m_colorLUT = {
+const std::array<sf::Color, 4> Stone::m_colorLUT = { //tablica kolorów odpowiadających hp
     sf::Color::Transparent, // L = 0
     sf::Color::Red,         // L = 1
     sf::Color::Yellow,      // L = 2
