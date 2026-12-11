@@ -69,7 +69,7 @@ int main() {
                         }  
                         if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2)
                         {
-                            std::cout << "Najlepsze wyniki..." << std::endl;
+                            std::cout << "Ostatnie wyniki..." << std::endl;
                             scoresList.clear();
                             std::ifstream file("wyniki.txt");
                             int score;
