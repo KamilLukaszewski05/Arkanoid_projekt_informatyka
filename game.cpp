@@ -20,7 +20,7 @@ void Game::reset(){ //reset gry - wszystkie elementy rysują się od nowa, score
         m_isGameOver = false;
         m_score = 0;
         m_paletka = Paletka(320.f, 440.f, 8.f, 100.f, 20.f);
-        m_pilka = Pilka(320.f, 200.f, 4.f, 3.f, 8.f);
+        m_pilka = Pilka(320.f, 300.f, 4.f, 3.f, 8.f);
         m_bloki.clear();
 
 

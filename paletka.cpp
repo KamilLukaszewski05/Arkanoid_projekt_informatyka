@@ -25,15 +25,13 @@ void Paletka::moveRight(){
 }
 
 void Paletka::clampToBounds(float width){ //odbicie od krawędzi
-    if ((x-szerokosc/2 <= 0 && x-szerokosc/2 > -1000)){
+    if (x-szerokosc/2 <= 0){
         x = szerokosc/2;
         shape.setPosition({x,y});
-        std::cout << "LEWA GRANICA";
     }
-    if ((x+szerokosc/2 >= width)){
+    if (x+szerokosc/2 >= width){
         x = width - szerokosc/2;
         shape.setPosition({x,y});
-        std::cout << "PRAWA GRANICA";
     }
 }
 
